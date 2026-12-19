@@ -9,7 +9,9 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-18201a?style=flat-square" alt="MIT license"></a>
 </p>
 
-<h3 align="center">Put one file inside a single HTML page.<br>Open that page anywhere and the original file downloads.</h3>
+<h3 align="center">Pack one file into a single HTML page, then share that page.<br>Whoever opens it gets the original file back.</h3>
+
+<p align="center">Add a password if you want one. Nothing is uploaded, everything happens in your browser.</p>
 
 <p align="center">
   <a href="https://kaileyventures.github.io/file-packer/"><b>Open File Packer</b></a>
@@ -33,20 +35,18 @@ Everything happens in the browser. The file never leaves the device that packs i
 
 ## Features
 
-| | |
-|---|---|
-| **Any file type** | Documents, photos, zips, installers. One file at a time. |
-| **Optional password** | The file is encrypted with AES-GCM. The key comes from your password through PBKDF2 with 210,000 rounds, so guessing is slow work. |
-| **Checksum check** | The packed page verifies the file against its SHA-256 checksum before downloading. A damaged copy says so instead of quietly saving a broken file. |
-| **Nothing uploaded** | No server, no tracking, no analytics. Packing and unpacking both happen on the device. |
-| **Works offline** | Save `index.html` once and use it without a connection. Packed pages work offline as well. |
-| **Message on the page** | A short note shown to whoever opens the packed page. Anyone with the page can read it, password or not. |
-| **Your own page name** | Name the packed page yourself. The `.html` ending is added for you. |
-| **Share and copy password** | After packing, share the page from your phone where the browser allows it, or copy the password to send it separately. |
-| **Image preview** | Pick an image and see a thumbnail. On the packed page, the preview shows only after the right password. |
-| **Wrong password tries** | The packed page shows how many tries are left, then makes you wait 30 seconds. That limit lives on that page only. The real protection is the encryption. |
-| **Dark and light** | Follows a toggle, and remembers your choice on the device. |
-| **Keyboard friendly** | Enter on the drop area chooses a file, Ctrl+Enter packs, Escape clears. |
+- **Any file type.** One file at a time.
+- **Password if you want one.** AES-GCM encryption, key made with PBKDF2.
+- **Checksum.** The packed page checks the file before download, so a damaged copy is caught.
+- **Nothing uploaded.** Packing and opening happen on the device.
+- **Works offline.** Save the page once, use it anywhere.
+- **Short message.** A note on the packed page. Anyone with the page can read it.
+- **Your own name.** Name the packed page yourself.
+- **Share and copy password.** Share from your phone where the browser allows it.
+- **Image preview.** Shown after the right password.
+- **Tries left.** Wrong password tries are counted, then a short wait.
+- **Dark and light.** Your choice is remembered.
+- **Keyboard.** Enter picks a file, Ctrl+Enter packs, Escape clears.
 
 ## Passwords and checksums, in plain words
 

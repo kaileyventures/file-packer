@@ -10,7 +10,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:640px;margin:0 auto;padding:28px 18px 48px}
 header{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:22px}
-.brand{display:flex;gap:14px;align-items:center;min-width:0}.logo{flex:0 0 auto;flex-shrink:0;width:58px;height:58px;border-radius:15px;box-shadow:0 1px 0 rgba(0,0,0,.08)}h1{font-size:36px;line-height:1;margin:0;letter-spacing:-.035em;font-weight:800}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}.logo{flex:0 0 auto;flex-shrink:0;width:58px;height:58px}.logo .tile{fill:var(--soft);stroke:var(--accent);stroke-width:16}.logo .doc{fill:#86c79a;stroke:#14532d;stroke-width:12}.logo .cut{fill:var(--soft)}.logo .dot{fill:#14532d;stroke:#86c79a;stroke-width:8}.logo .ln{fill:#102016}h1{font-size:36px;line-height:1;margin:0;letter-spacing:-.035em;font-weight:800}
 .sub{color:var(--muted);margin:8px 0 0;max-width:46ch}
 button{font:inherit;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .drop,.theme,footer a{user-select:none;-webkit-user-select:none;touch-action:manipulation}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}foote
 <body>
 <main>
 <header>
-<div><div class="brand"><svg class="logo" viewBox="0 0 512 512" role="img" aria-label="File Packer logo"><rect x="2" y="2" width="508" height="508" rx="110" fill="#101511" stroke="#334138" stroke-width="8"/><rect x="132" y="92" width="248" height="336" rx="48" fill="#86c79a"/><circle cx="380" cy="92" r="70" fill="#101511"/><circle cx="372" cy="100" r="38" fill="#14532d" stroke="#86c79a" stroke-width="6"/><rect x="184" y="232" width="144" height="26" rx="13" fill="#102016"/><rect x="184" y="286" width="104" height="26" rx="13" fill="#102016" opacity=".65"/><rect x="184" y="340" width="124" height="26" rx="13" fill="#102016" opacity=".45"/></svg><h1>File Packer</h1></div><p class="sub">Put one file inside a single HTML page. Open that page anywhere and the original file downloads. Nothing is uploaded.</p></div>
+<div><div class="brand"><svg class="logo" viewBox="0 0 512 512" role="img" aria-label="File Packer logo"><rect class="tile" x="10" y="10" width="492" height="492" rx="110"/><rect class="doc" x="132" y="92" width="248" height="336" rx="48"/><circle class="cut" cx="380" cy="92" r="74"/><circle class="dot" cx="372" cy="100" r="38"/><rect class="ln" x="184" y="232" width="144" height="26" rx="13"/><rect class="ln" x="184" y="286" width="104" height="26" rx="13" opacity=".65"/><rect class="ln" x="184" y="340" width="124" height="26" rx="13" opacity=".45"/></svg><h1>File Packer</h1></div><p class="sub">Put one file inside a single HTML page. Open that page anywhere and the original file downloads. Nothing is uploaded.</p></div>
 <button class="theme" id="theme" type="button" aria-label="Switch colour theme">Dark</button>
 </header>
 

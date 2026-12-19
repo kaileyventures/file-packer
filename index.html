@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File Packer</title>
+<style>
+:root{--bg:#eef0ea;--card:#fbfbf8;--ink:#17201b;--muted:#5d6a61;--line:#c9d0c6;--accent:#14532d;--accent-ink:#fff;--soft:#e3eadf;--danger:#9b2226;--focus:#b45309}
+[data-theme=dark]{--bg:#101511;--card:#18201a;--ink:#edf2ec;--muted:#a7b3a8;--line:#334138;--accent:#86c79a;--accent-ink:#102016;--soft:#223028;--danger:#f0a3a3;--focus:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 18px 48px}
+header{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:22px}
+h1{font-size:34px;line-height:1.05;margin:0;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:8px 0 0;max-width:46ch}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.theme{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:34px 18px;text-align:center;background:var(--soft)}
+.drop.over{border-color:var(--accent);background:var(--card)}
+.drop strong{display:block;font-size:19px;margin-bottom:6px}
+.drop span{color:var(--muted)}
+.browse{margin-top:16px;background:var(--ink);color:var(--card);border:0;border-radius:10px;padding:11px 18px;font-weight:650}
+.file{display:none;margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.file.show{display:block}
+.fname{font-weight:700;word-break:break-all}
+.meta{color:var(--muted);font-size:14px;margin-top:3px;word-break:break-all}
+label{display:block;font-weight:650;margin:20px 0 7px}
+.hint{color:var(--muted);font-size:14px;margin-top:6px}
+input[type=password],input[type=text]{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.pack{width:100%;margin-top:20px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:15px;font-weight:750;font-size:17px}
+.pack:disabled{opacity:.45;cursor:not-allowed}
+.bar{display:none;height:10px;background:var(--soft);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:18px}
+.bar.show{display:block}.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s}
+.status{min-height:24px;margin-top:12px;color:var(--muted)}
+.status.err{color:var(--danger);font-weight:650}
+.result{display:none;margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.result.show{display:block}.result strong{display:block;margin-bottom:10px}.actions{display:flex;flex-wrap:wrap;gap:9px}.actions button{flex:1 1 150px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:12px;font-weight:700}.note{color:var(--muted);font-size:14px;margin-top:16px}
+@media(max-width:520px){main{padding-top:20px}h1{font-size:30px}.card{padding:16px}.drop{padding:28px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><h1>File Packer</h1><p class="sub">Put one file inside a single HTML page. Open that page anywhere and the original file downloads. Nothing is uploaded.</p></div>
+<button class="theme" id="theme" type="button" aria-label="Switch colour theme">Dark</button>
+</header>
+
+<section class="card">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop a file here, or press Enter to choose a file">
+<div aria-hidden="true" style="font-size:34px;line-height:1;margin-bottom:10px">⤓</div><strong>Drop a file here</strong>
+<span>Any type, one file at a time. It stays on this device. Press Enter here to browse.</span><br>
+<button class="browse" id="browse" type="button">Choose file</button>
+<input id="input" type="file" hidden aria-label="Choose a file to pack">
+</div>
+
+<div class="file" id="fileBox">
+<div class="fname" id="fname"></div>
+<div class="meta" id="meta"></div><div class="meta" id="estimate"></div><div class="meta" id="checksum"></div><div class="meta" id="warn" style="color:var(--danger);font-weight:650"></div><button class="browse" id="clear" type="button" style="margin-top:12px">Clear file</button>
+</div>
+
+<label for="password">Password <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+<input id="password" type="password" autocomplete="new-password" placeholder="Leave empty for no password">
+<div class="hint">With a password, the packed file is encrypted with AES-GCM. Whoever opens it must type the same password.</div>
+
+<button class="pack" id="pack" type="button" disabled>Pack file</button>
+<div class="bar" id="bar" role="progressbar" aria-label="Packing progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fill"></i></div>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<div class="result" id="result"><strong id="resultTitle">Packed page is ready</strong><div class="actions"><button id="again" type="button">Download again</button><button id="openPacked" type="button">Open packed page</button><button id="copyPacked" type="button">Copy packed HTML</button></div><div class="hint">If no file reached Downloads, use Open packed page and save that tab, or Copy and paste into a new .html file.</div></div>
+</section>
+<p class="note">Packed pages are about one third larger than the original file. Very large files can still be slow to open on a phone.</p>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+let file=null,packed=null;
+const root=document.documentElement;
+function setTheme(t){root.dataset.theme=t;$('theme').textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('file-packer-theme',t)}catch(e){}}
+let savedTheme=null;try{savedTheme=localStorage.getItem('file-packer-theme')}catch(e){}
+setTheme(savedTheme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('theme').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
+
+function fmt(n){const u=['B','KB','MB','GB'];let i=0;while(n>=1024&&i<3){n/=1024;i++}return (i?n.toFixed(n>=100?0:1):n)+' '+u[i]}
+let checksum='';
+async function sha256(buf){const h=await crypto.subtle.digest('SHA-256',buf);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function pick(f){
+  file=f||null;checksum='';
+  $('pack').disabled=!file;
+  $('fileBox').classList.toggle('show',!!file);
+  $('status').textContent='';$('status').className='status';packed=null;$('result').classList.remove('show');
+  if(file){
+    $('fname').textContent=file.name;
+    $('meta').textContent=fmt(file.size)+' · '+(file.type||'unknown type');
+    $('estimate').textContent='Packed page will be about '+fmt(Math.ceil(file.size*4/3)+4096)+'.';
+    $('warn').textContent=file.size>50*1024*1024?'This file is over 50 MB. Packing and opening it can be slow, and some mail apps will refuse it.':'';
+    $('checksum').textContent='Working out checksum...';
+    const chosen=file;
+    file.arrayBuffer().then(sha256).then(h=>{if(file===chosen){checksum=h;$('checksum').textContent='SHA-256: '+h}}).catch(()=>{$('checksum').textContent=''});
+  }
+}
+$('browse').onclick=e=>{e.stopPropagation();$('input').click()};
+$('drop').addEventListener('click',e=>{if(e.target.id!=='browse')$('input').click()});
+$('drop').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('input').click()}});
+$('clear').onclick=()=>{pick(null);$('input').value='';$('password').value='';$('bar').classList.remove('show');$('drop').focus()};
+addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&file&&!$('pack').disabled)$('pack').click();
+  if(e.key==='Escape'&&file&&document.activeElement.tagName!=='INPUT')$('clear').click();
+});
+$('input').onchange=e=>pick(e.target.files[0]);
+for(const ev of ['dragenter','dragover'])$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.add('over')});
+for(const ev of ['dragleave','drop'])$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.remove('over')});
+$('drop').addEventListener('drop',e=>pick(e.dataTransfer.files[0]));
+addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',e=>e.preventDefault());
+
+const tick=()=>new Promise(r=>setTimeout(r,0));
+function progress(p,label){$('bar').classList.add('show');$('bar').setAttribute('aria-valuenow',Math.round(p*100));$('fill').style.width=Math.round(p*100)+'%';if(label)$('status').textContent=label}
+
+async function toBase64Chunks(buf,onp){
+  const bytes=new Uint8Array(buf),chunks=[],STEP=3*16384;
+  for(let i=0;i<bytes.length;i+=STEP){
+    let s='';const part=bytes.subarray(i,Math.min(i+STEP,bytes.length));
+    for(let j=0;j<part.length;j+=8192)s+=String.fromCharCode.apply(null,part.subarray(j,j+8192));
+    chunks.push(btoa(s));
+    if(onp)onp(Math.min(1,(i+STEP)/bytes.length));
+    if(i%(STEP*8)===0)await tick();
+  }
+  return chunks;
+}
+async function encrypt(buf,password){
+  const enc=new TextEncoder(),salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const base=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt']);
+  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,buf);
+  return {data,salt:[...salt],iv:[...iv]};
+}
+
+function packedHtml(meta,chunks){
+  const title=meta.name.replace(/[<>&"]/g,'');
+  return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'+
+  '<meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title>'+
+  '<style>body{margin:0;background:#eef0ea;color:#17201b;font:16px/1.45 system-ui,sans-serif}main{max-width:560px;margin:0 auto;padding:36px 18px}.card{background:#fbfbf8;border:1px solid #c9d0c6;border-radius:18px;padding:22px}h1{font-size:24px;word-break:break-all;margin:0 0 8px}p{color:#5d6a61}input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #c9d0c6;border-radius:10px;font:inherit}button{width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:#14532d;color:#fff;font:inherit;font-weight:700;cursor:pointer}.err{color:#9b2226;font-weight:650}</style></head><body><main><div class="card">'+
+  '<h1 id="name"></h1><p id="meta"></p><div id="pwbox" hidden><label for="pw"><strong>Password</strong></label><input id="pw" type="password" autocomplete="current-password"></div>'+
+  '<button id="go" type="button">Download file</button><p id="msg" role="status"></p></div></main>'+
+  '<script>const META='+JSON.stringify(meta)+';const CHUNKS='+JSON.stringify(chunks)+';\n'+
+  'const $=id=>document.getElementById(id);$("name").textContent=META.name;$("meta").textContent=META.sizeText+(META.encrypted?" · password protected":"");if(META.encrypted)$("pwbox").hidden=false;\n'+
+  'function bytes(){let n=0;const parts=CHUNKS.map(c=>{const s=atob(c),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);n+=a.length;return a});const out=new Uint8Array(n);let o=0;for(const p of parts){out.set(p,o);o+=p.length}return out}\n'+
+  'async function unpack(){let data=bytes().buffer;if(META.encrypted){const pw=$("pw").value;if(!pw)throw new Error("Type the password first.");const enc=new TextEncoder();const base=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveKey"]);const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:new Uint8Array(META.salt),iterations:210000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);try{data=await crypto.subtle.decrypt({name:"AES-GCM",iv:new Uint8Array(META.iv)},key,data)}catch(e){throw new Error("Wrong password. Try again.")}}if(META.sha256){const h=await crypto.subtle.digest("SHA-256",data);const hex=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("");if(hex!==META.sha256)throw new Error("Checksum does not match. This packed page looks damaged.")}return data}\n'+
+  'async function download(){const m=$("msg");m.className="";m.textContent="Preparing download...";try{const data=await unpack();const url=URL.createObjectURL(new Blob([data],{type:META.type||"application/octet-stream"}));const a=document.createElement("a");a.href=url;a.download=META.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);m.textContent="Download started. Checksum verified."}catch(e){m.className="err";m.textContent=e.message}}\n'+
+  '$("go").onclick=download;if(!META.encrypted)download();<\/script></body></html>';
+}
+
+
+async function savePacked(){
+  if(!packed)return false;
+  const blob=new Blob([packed.html],{type:'text/html'});
+  if(window.showSaveFilePicker){
+    try{
+      const handle=await showSaveFilePicker({suggestedName:packed.name,types:[{description:'HTML page',accept:{'text/html':['.html']}}]});
+      const w=await handle.createWritable();await w.write(blob);await w.close();return 'picker';
+    }catch(e){if(e&&e.name==='AbortError')return 'cancelled';}
+  }
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=packed.name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);return 'anchor';
+}
+$('again').onclick=async()=>{const r=await savePacked();$('status').className='status';$('status').textContent=r==='picker'?'Saved '+packed.name+'.':r==='cancelled'?'Save cancelled. The packed page is still here, use Open or Copy.':'Download started again. If Downloads stays empty, use Open packed page or Copy packed HTML.'};
+$('openPacked').onclick=()=>{
+  if(!packed)return;
+  const url=URL.createObjectURL(new Blob([packed.html],{type:'text/html'}));
+  const w=window.open(url,'_blank');
+  $('status').className='status';
+  $('status').textContent=w?'Opened in a new tab. Save that tab as '+packed.name+' if you want to keep or send it.':'The new tab was blocked. Use Copy packed HTML instead.';
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+};
+$('copyPacked').onclick=async()=>{
+  if(!packed)return;
+  try{await navigator.clipboard.writeText(packed.html)}
+  catch(e){
+    const t=document.createElement('textarea');t.value=packed.html;document.body.appendChild(t);t.select();
+    document.execCommand('copy');t.remove();
+  }
+  $('status').className='status';$('status').textContent='Copied. Paste it into a new file named '+packed.name;
+};
+
+$('pack').onclick=async()=>{
+  if(!file)return;
+  $('pack').disabled=true;$('status').className='status';
+  try{
+    progress(.03,'Reading file...');
+    let buf=await file.arrayBuffer();
+    const password=$('password').value;
+    let extra={};
+    if(password){
+      progress(.12,'Encrypting...');
+      const r=await encrypt(buf,password);buf=r.data;extra={salt:r.salt,iv:r.iv};
+    }
+    const chunks=await toBase64Chunks(buf,p=>progress(.15+p*.8,'Packing... '+Math.round(p*100)+'%'));
+    if(!checksum)checksum=await sha256(await file.arrayBuffer());
+    const meta={name:file.name,type:file.type,size:file.size,sizeText:fmt(file.size),sha256:checksum,encrypted:!!password,...extra};
+    const html=packedHtml(meta,chunks);
+    packed={html,name:file.name+'.packed.html'};
+    $('result').classList.add('show');
+    $('resultTitle').textContent='Packed page ready: '+packed.name+' ('+fmt(html.length)+')';
+    const framed=window.self!==window.top;
+    const saved=await savePacked();
+    progress(1,saved==='picker'?'Done. Saved '+packed.name+'.':framed?'Packed. Downloads can be blocked inside this panel, so check Downloads. If it is not there, use Open packed page or Copy packed HTML below.':'Done. Download started for '+packed.name+'. If it does not appear in Downloads, use the buttons below.');
+  }catch(e){
+    $('status').className='status err';
+    $('status').textContent='Could not pack this file. '+(e&&e.message?e.message:'');
+  }finally{$('pack').disabled=!file}
+};
+</script>
+</body>
+</html>

@@ -11,14 +11,14 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:640px;margin:0 auto;padding:28px 18px 48px}
 header{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:22px}
-.brand{display:flex;gap:14px;align-items:center;min-width:0}.logo{flex:0 0 auto;flex-shrink:0;width:58px;height:58px}.logo .tile{fill:var(--soft);stroke:var(--accent);stroke-width:16}.logo .doc{fill:#86c79a;stroke:#14532d;stroke-width:12}.logo .cut{fill:var(--soft)}.logo .dot{fill:#14532d;stroke:#86c79a;stroke-width:8}.logo .ln{fill:#102016}h1{font-size:36px;line-height:1;margin:0;letter-spacing:-.035em;font-weight:800}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}.logo{flex:0 0 auto;flex-shrink:0;width:46px;height:46px}.logo .tile{fill:var(--soft);stroke:var(--accent);stroke-width:16}.logo .doc{fill:#86c79a;stroke:#14532d;stroke-width:12}.logo .cut{fill:var(--soft)}.logo .dot{fill:#14532d;stroke:#86c79a;stroke-width:8}.logo .ln{fill:#102016}h1{font-size:30px;line-height:1;margin:0;letter-spacing:-.035em;font-weight:800}
 .sub{color:var(--muted);margin:8px 0 0;max-width:46ch}
 button{font:inherit;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .drop,.iconbtn,footer a{user-select:none;-webkit-user-select:none;touch-action:manipulation}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.headbtns{display:flex;gap:8px;flex:0 0 auto;align-items:center}.ghbtn{height:34px;display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:650;font-size:14px;user-select:none;-webkit-user-select:none;touch-action:manipulation}.ghbtn svg{display:block}.ghbtn .mark{width:18px;height:18px}.ghbtn .star{width:15px;height:15px;color:var(--muted)}.ghbtn:hover{border-color:var(--accent)}.ghbtn:hover .star{color:#d4a017}a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.toggle-switch{position:relative;display:inline-block;width:60px;height:34px;flex:0 0 auto}.toggle-input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.toggle-label{position:absolute;inset:0;margin:0;border-radius:17px;background:var(--soft);border:1px solid var(--line);cursor:pointer;transition:background-color .4s ease,border-color .4s ease;user-select:none;-webkit-user-select:none;touch-action:manipulation}.toggle-label:before{content:'';position:absolute;top:2px;left:3px;width:28px;height:28px;border-radius:50%;background:var(--card);box-shadow:0 2px 5px rgba(0,0,0,.2);transition:transform .4s ease}.toggle-input:checked+.toggle-label{background:#14532d;border-color:#14532d}[data-theme=dark] .toggle-input:checked+.toggle-label{background:#86c79a;border-color:#86c79a}.toggle-input:checked+.toggle-label:before{transform:translateX(24px)}[data-theme=dark] .toggle-label:before{background:#102016}.toggle-input:focus-visible+.toggle-label{outline:3px solid var(--focus);outline-offset:2px}
+.headbtns{display:flex;gap:8px;flex:0 0 auto;align-items:center}.ghbtn{height:28px;display:flex;align-items:center;gap:5px;padding:0 9px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:650;font-size:13px;user-select:none;-webkit-user-select:none;touch-action:manipulation}.ghbtn svg{display:block}.ghbtn .mark{width:15px;height:15px}.ghbtn .star{width:12px;height:12px;color:var(--muted)}.ghbtn:hover{border-color:var(--accent)}.ghbtn:hover .star{color:#d4a017}a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.toggle-switch{position:relative;display:inline-block;width:46px;height:26px;flex:0 0 auto}.toggle-input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.toggle-label{position:absolute;inset:0;margin:0;border-radius:13px;background:var(--soft);border:1px solid var(--line);cursor:pointer;transition:background-color .4s ease,border-color .4s ease;user-select:none;-webkit-user-select:none;touch-action:manipulation}.toggle-label:before{content:'';position:absolute;top:2px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--card);box-shadow:0 2px 5px rgba(0,0,0,.2);transition:transform .4s ease}.toggle-input:checked+.toggle-label{background:#14532d;border-color:#14532d}[data-theme=dark] .toggle-input:checked+.toggle-label{background:#86c79a;border-color:#86c79a}.toggle-input:checked+.toggle-label:before{transform:translateX(18px)}[data-theme=dark] .toggle-label:before{background:#102016}.toggle-input:focus-visible+.toggle-label{outline:3px solid var(--focus);outline-offset:2px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-.drop{border:2px dashed var(--line);border-radius:14px;padding:34px 18px;text-align:center;background:var(--soft)}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:28px 18px;text-align:center;background:var(--soft)}
 .drop.over{border-color:var(--accent);background:var(--card)}
 .drop strong{display:block;font-size:19px;margin-bottom:6px}
 .drop span{color:var(--muted)}
@@ -38,21 +38,21 @@ input[type=password],input[type=text],textarea{width:100%;padding:12px 13px;bord
 .status.err{color:var(--danger);font-weight:650}
 .result{display:none;margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.result.show{display:block}.result strong{display:block;margin-bottom:10px}.actions{display:flex;flex-wrap:wrap;gap:9px}.actions button{flex:1 1 160px}.actions button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:12px;font-weight:700}.note{color:var(--muted);font-size:14px;margin-top:16px}
 footer{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}footer a{color:var(--accent);font-weight:650;text-decoration:none}footer a:hover{text-decoration:underline}
-@media(max-width:520px){main{padding-top:20px}header{gap:10px}.brand{gap:10px}.logo{width:44px;height:44px}h1{font-size:26px;white-space:nowrap}.headbtns{gap:6px}.ghbtn{padding:0 8px;font-size:0;gap:4px}.toggle-switch{width:48px;height:30px}.toggle-label{border-radius:15px}.toggle-label:before{width:24px;height:24px;top:2px}.toggle-input:checked+.toggle-label:before{transform:translateX(18px)}.card{padding:16px}.drop{padding:28px 12px}}
+@media(max-width:520px){main{padding-top:20px}header{gap:10px}.brand{gap:10px}.logo{width:44px;height:44px}h1{font-size:26px;white-space:nowrap}.headbtns{gap:6px}.ghbtn{padding:0 8px;font-size:0;gap:4px}.toggle-switch{width:44px;height:25px}.toggle-label{border-radius:13px}.toggle-label:before{width:19px;height:19px;top:2px}.toggle-input:checked+.toggle-label:before{transform:translateX(17px)}.card{padding:16px}.drop{padding:28px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
 <header>
-<div><div class="brand"><svg class="logo" viewBox="0 0 512 512" role="img" aria-label="File Packer logo"><rect class="tile" x="10" y="10" width="492" height="492" rx="110"/><rect class="doc" x="132" y="92" width="248" height="336" rx="48"/><circle class="cut" cx="380" cy="92" r="74"/><circle class="dot" cx="372" cy="100" r="38"/><rect class="ln" x="184" y="232" width="144" height="26" rx="13"/><rect class="ln" x="184" y="286" width="104" height="26" rx="13" opacity=".65"/><rect class="ln" x="184" y="340" width="124" height="26" rx="13" opacity=".45"/></svg><h1>File Packer</h1></div><p class="sub">Put one file inside a single HTML page. Open that page anywhere and the original file downloads. Nothing is uploaded.</p></div>
+<div><div class="brand"><svg class="logo" viewBox="0 0 512 512" role="img" aria-label="File Packer logo"><rect class="tile" x="10" y="10" width="492" height="492" rx="110"/><rect class="doc" x="132" y="92" width="248" height="336" rx="48"/><circle class="cut" cx="380" cy="92" r="74"/><circle class="dot" cx="372" cy="100" r="38"/><rect class="ln" x="184" y="232" width="144" height="26" rx="13"/><rect class="ln" x="184" y="286" width="104" height="26" rx="13" opacity=".65"/><rect class="ln" x="184" y="340" width="124" height="26" rx="13" opacity=".45"/></svg><h1>File Packer</h1></div><p class="sub">One file inside a single HTML page. Open it anywhere, the file downloads. Nothing is uploaded.</p></div>
 <div class="headbtns"><a class="ghbtn" href="https://github.com/kaileyventures/file-packer" target="_blank" rel="noopener" aria-label="Star File Packer on GitHub" title="Star on GitHub"><svg class="mark" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 6.26 6.55.72-4.87 4.5 1.32 6.45L12 17.2l-5.95 3.23 1.32-6.45-4.87-4.5 6.55-.72z"/></svg>Star</a><div class="toggle-switch"><input class="toggle-input" id="toggle" type="checkbox" aria-label="Dark theme"><label class="toggle-label" for="toggle" title="Switch theme"></label></div></div>
 </header>
 
 <section class="card">
 <div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop a file here, or press Enter to choose a file">
-<div aria-hidden="true" style="font-size:34px;line-height:1;margin-bottom:10px">⤓</div><strong>Drop a file here</strong>
-<span>Any type, one file at a time. It stays on this device. Press Enter here to browse.</span><br>
+<strong>Drop a file here</strong>
+<span>Any type. Stays on this device.</span><br>
 <button class="browse" id="browse" type="button">Choose file</button>
 <input id="input" type="file" hidden aria-label="Choose a file to pack">
 </div>
@@ -64,22 +64,21 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}foote
 
 <label for="password">Password <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
 <div class="pwrow"><input id="password" type="password" autocomplete="new-password" placeholder="Leave empty for no password"><button class="showpw" id="showPw" type="button" aria-label="Show password">Show</button><button class="copypw" id="copyPw" type="button" aria-label="Copy password" title="Copy password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
-<div class="hint">With a password, the packed file is encrypted with AES-GCM. Whoever opens it must type the same password.</div>
+<div class="hint">Encrypted with AES-GCM. The opener needs the same password.</div>
 
 <label for="message">Message <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
 <textarea id="message" rows="2" maxlength="500" placeholder="A short note shown on the packed page"></textarea>
-<div class="hint">Shown to whoever opens the packed page. Anyone with the page can read it, password or not.</div>
+<div class="hint">Anyone with the page can read this.</div>
 
 <label for="outname">Packed page name <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
 <input id="outname" type="text" placeholder="Leave empty for the default name">
-<div class="hint">The .html ending is added for you if you leave it out.</div>
 
 <button class="pack" id="pack" type="button" disabled>Pack file</button>
 <div class="bar" id="bar" role="progressbar" aria-label="Packing progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fill"></i></div>
 <div class="status" id="status" role="status" aria-live="polite"></div>
 <div class="result" id="result"><strong id="resultTitle">Packed page is ready</strong><div class="actions"><button id="again" type="button">Download again</button><button id="share" type="button" hidden>Share</button><button id="copyPwAfter" type="button" hidden>Copy password</button></div></div>
 </section>
-<p class="note">Packed pages are about one third larger than the original file. Very large files can still be slow to open on a phone.</p>
+<p class="note">Packed pages run about a third larger. Very large files open slowly on phones.</p>
 <footer>Developed by <a href="https://yallahhabibi.is-a.dev/" target="_blank" rel="noopener">Yallah Habibi</a></footer>
 </main>
 

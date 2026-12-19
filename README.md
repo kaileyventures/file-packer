@@ -26,9 +26,9 @@ Everything happens in the browser. The file never leaves the device that packs i
 ## How it works
 
 1. Open [File Packer](https://kaileyventures.github.io/file-packer/) and drop a file on the page, or choose one.
-2. Set a password if you want one. Leave it blank if you do not.
-3. Press **Pack file**. You get a page named `your-file.packed.html`.
-4. Send that page however you like: email, chat, a USB stick, anything.
+2. Set a password if you want one, add a short message, and name the packed page. All three are optional.
+3. Press **Pack file**. You get a page named `your-file.packed.html`, unless you gave it your own name.
+4. Send that page however you like: email, chat, a USB stick, anything. On a phone, the **Share** button hands it to your apps where the browser allows that, with the password in the text.
 5. Opening it downloads the original file. With a password set, it asks for the password first.
 
 ## Features
@@ -40,6 +40,11 @@ Everything happens in the browser. The file never leaves the device that packs i
 | **Checksum check** | The packed page verifies the file against its SHA-256 checksum before downloading. A damaged copy says so instead of quietly saving a broken file. |
 | **Nothing uploaded** | No server, no tracking, no analytics. Packing and unpacking both happen on the device. |
 | **Works offline** | Save `index.html` once and use it without a connection. Packed pages work offline as well. |
+| **Message on the page** | A short note shown to whoever opens the packed page. Anyone with the page can read it, password or not. |
+| **Your own page name** | Name the packed page yourself. The `.html` ending is added for you. |
+| **Share and copy password** | After packing, share the page from your phone where the browser allows it, or copy the password to send it separately. |
+| **Image preview** | Pick an image and see a thumbnail. On the packed page, the preview shows only after the right password. |
+| **Wrong password tries** | The packed page shows how many tries are left, then makes you wait 30 seconds. That limit lives on that page only. The real protection is the encryption. |
 | **Dark and light** | Follows a toggle, and remembers your choice on the device. |
 | **Keyboard friendly** | Enter on the drop area chooses a file, Ctrl+Enter packs, Escape clears. |
 
@@ -67,7 +72,8 @@ Then open `index.html` in any modern browser. That is the whole setup. You can a
 - A packed page is about one third larger than the original file. That is the cost of storing binary data as text inside HTML.
 - Big files work, but past roughly 50 MB packing and opening get slow, and many mail apps refuse attachments that large anyway.
 - One file per page. For a folder, zip it first, then pack the zip.
-- Some embedded panels block downloads without saying so. If a packed page does not reach your Downloads folder, use **Open packed page** and save that tab, or **Copy packed HTML** and paste it into a new `.html` file.
+- Some embedded panels block downloads without saying so. If a packed page does not reach your Downloads folder, open File Packer in your browser and pack again there.
+- A packed page has no online link of its own. It is a file, so sharing means sending the file itself. Some Android browsers refuse to share `.html` files, and there the Share button falls back to sharing the text while you attach the file by hand.
 - A password protects the file, not the fact that a file exists. The packed page still shows the original file name and size.
 
 ## Privacy

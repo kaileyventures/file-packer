@@ -25,17 +25,17 @@ button{font:inherit;cursor:pointer;user-select:none;-webkit-user-select:none;tou
 .file{display:none;margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
 .file.show{display:block}
 .fname{font-weight:700;word-break:break-all}
-.meta{color:var(--muted);font-size:14px;margin-top:3px;word-break:break-all}
+.meta{color:var(--muted);font-size:14px;margin-top:3px;word-break:break-all}#checksum{font-family:ui-monospace,Consolas,monospace;font-size:12px}
 label{display:block;font-weight:650;margin:20px 0 7px}
 .hint{color:var(--muted);font-size:14px;margin-top:6px}
 input[type=password],input[type=text],textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}textarea{resize:vertical;min-height:64px}
 .pwrow{display:flex;gap:8px}.pwrow input{flex:1;min-width:0}.showpw,.copypw{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:0 14px;font-weight:650;white-space:nowrap}.copypw{display:flex;align-items:center;justify-content:center;padding:0 12px}.copypw svg{width:18px;height:18px;display:block}.copypw.done{color:var(--accent)}.thumb{display:none;margin-top:12px;max-width:180px;max-height:180px;border-radius:10px;border:1px solid var(--line)}.thumb.show{display:block}.pack{width:100%;margin-top:20px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:15px;font-weight:750;font-size:17px}
 .pack:disabled{opacity:.45;cursor:not-allowed}
 .bar{display:none;height:10px;background:var(--soft);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:18px}
-.bar.show{display:block}.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s}
+.bar.show{display:block}.bar i{display:block;height:100%;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .15s}
 .status{min-height:24px;margin-top:12px;color:var(--muted)}
 .status.err{color:var(--danger);font-weight:650}
-.result{display:none;margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.result.show{display:block}.result strong{display:block;margin-bottom:10px}.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}.actions button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:12px;font-weight:700}.note{color:var(--muted);font-size:14px;margin-top:16px}
+.result{display:none;margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.result.show{display:block}.result strong{display:block;margin-bottom:10px}.actions{display:flex;flex-wrap:wrap;gap:9px}.actions button{flex:1 1 160px}.actions button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:12px;font-weight:700}.note{color:var(--muted);font-size:14px;margin-top:16px}
 footer{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}footer a{color:var(--accent);font-weight:650;text-decoration:none}footer a:hover{text-decoration:underline}
 @media(max-width:520px){main{padding-top:20px}.logo{width:50px;height:50px;border-radius:13px}h1{font-size:31px}.card{padding:16px}.drop{padding:28px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -76,7 +76,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}foote
 <button class="pack" id="pack" type="button" disabled>Pack file</button>
 <div class="bar" id="bar" role="progressbar" aria-label="Packing progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fill"></i></div>
 <div class="status" id="status" role="status" aria-live="polite"></div>
-<div class="result" id="result"><strong id="resultTitle">Packed page is ready</strong><div class="actions"><button id="again" type="button">Download again</button><button id="openPacked" type="button">Open packed page</button><button id="copyPacked" type="button">Copy packed HTML</button><button id="copyPwAfter" type="button" hidden>Copy password</button></div><div class="hint">If no file reached Downloads, use Open packed page and save that tab, or Copy and paste into a new .html file.</div></div>
+<div class="result" id="result"><strong id="resultTitle">Packed page is ready</strong><div class="actions"><button id="again" type="button">Download again</button><button id="copyPwAfter" type="button" hidden>Copy password</button></div></div>
 </section>
 <p class="note">Packed pages are about one third larger than the original file. Very large files can still be slow to open on a phone.</p>
 <footer>Developed by <a href="https://yallahhabibi.is-a.dev/" target="_blank" rel="noopener">Yallah Habibi</a></footer>
@@ -146,7 +146,7 @@ addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',e=>e.preventDefault());
 
 const tick=()=>new Promise(r=>setTimeout(r,0));
-function progress(p,label){$('bar').classList.add('show');$('bar').setAttribute('aria-valuenow',Math.round(p*100));$('fill').style.width=Math.round(p*100)+'%';if(label)$('status').textContent=label}
+function progress(p,label){$('bar').classList.add('show');$('bar').setAttribute('aria-valuenow',Math.round(p*100));$('fill').style.transform='scaleX('+p+')';if(label)$('status').textContent=label}
 
 async function toBase64Chunks(buf,onp){
   const bytes=new Uint8Array(buf),chunks=[],STEP=3*16384;
@@ -197,24 +197,7 @@ async function savePacked(){
   const a=document.createElement('a');a.href=url;a.download=packed.name;document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),60000);return 'anchor';
 }
-$('again').onclick=async()=>{const r=await savePacked();$('status').className='status';$('status').textContent=r==='picker'?'Saved '+packed.name+'.':r==='cancelled'?'Save cancelled. The packed page is still here, use Open or Copy.':'Download started again. If Downloads stays empty, use Open packed page or Copy packed HTML.'};
-$('openPacked').onclick=()=>{
-  if(!packed)return;
-  const url=URL.createObjectURL(new Blob([packed.html],{type:'text/html'}));
-  const w=window.open(url,'_blank');
-  $('status').className='status';
-  $('status').textContent=w?'Opened in a new tab. Save that tab as '+packed.name+' if you want to keep or send it.':'The new tab was blocked. Use Copy packed HTML instead.';
-  setTimeout(()=>URL.revokeObjectURL(url),60000);
-};
-$('copyPacked').onclick=async()=>{
-  if(!packed)return;
-  try{await navigator.clipboard.writeText(packed.html)}
-  catch(e){
-    const t=document.createElement('textarea');t.value=packed.html;document.body.appendChild(t);t.select();
-    document.execCommand('copy');t.remove();
-  }
-  $('status').className='status';$('status').textContent='Copied. Paste it into a new file named '+packed.name;
-};
+$('again').onclick=async()=>{const r=await savePacked();$('status').className='status';$('status').textContent=r==='picker'?'Saved '+packed.name+'.':r==='cancelled'?'Save cancelled.':'Download started again. Check Downloads.'};
 
 $('pack').onclick=async()=>{
   if(!file)return;
@@ -240,7 +223,7 @@ $('pack').onclick=async()=>{
     $('resultTitle').textContent='Packed page ready: '+packed.name+' ('+fmt(html.length)+')';
     const framed=window.self!==window.top;
     const saved=await savePacked();
-    progress(1,saved==='picker'?'Done. Saved '+packed.name+'.':framed?'Packed. Downloads can be blocked inside this panel, so check Downloads. If it is not there, use Open packed page or Copy packed HTML below.':'Done. Download started for '+packed.name+'. If it does not appear in Downloads, use the buttons below.');
+    progress(1,saved==='picker'?'Done. Saved '+packed.name+'.':framed?'Packed. Downloads can be blocked inside this panel, so check Downloads. If it is not there, open this page in your browser and pack again.':'Done. Download started for '+packed.name+'.');
   }catch(e){
     $('status').className='status err';
     $('status').textContent='Could not pack this file. '+(e&&e.message?e.message:'');

@@ -207,19 +207,27 @@ function shareText(){
 $('share').onclick=async()=>{
   if(!packed)return;
   const text=shareText();
-  const shareFile=new File([packed.html],packed.name,{type:'text/html'});
-  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[shareFile]})){
-    try{
-      await navigator.share({files:[shareFile],title:'File Packer',text});
-      $('status').className='status';$('status').textContent='Shared '+packed.name+'.';
-      return;
-    }catch(e){
-      if(e&&e.name==='AbortError'){$('status').className='status';$('status').textContent='Share cancelled.';return}
+  const setStatus=(msg,err)=>{$('status').className='status'+(err?' err':'');$('status').textContent=msg};
+  if(navigator.share){
+    const attempts=[];
+    for(const type of ['text/html','application/octet-stream']){
+      const f=new File([packed.html],packed.name,{type});
+      attempts.push({files:[f],title:'File Packer',text},{files:[f],text},{files:[f],title:'File Packer'},{files:[f]});
+    }
+    attempts.push({title:'File Packer',text},{text});
+    for(const data of attempts){
+      if(navigator.canShare){try{if(!navigator.canShare(data))continue}catch(e){continue}}
+      try{
+        await navigator.share(data);
+        setStatus(data.files?'Shared '+packed.name+'.':'Shared the text. Attach the downloaded file too.');
+        return;
+      }catch(e){
+        if(e&&e.name==='AbortError'){setStatus('Share cancelled.');return}
+      }
     }
   }
   const ok=await copyText(text);
-  $('status').className='status'+(ok?'':' err');
-  $('status').textContent=ok?'This browser cannot share the file directly, so the file name'+(packed.password?' and password were':' was')+' copied. Attach the downloaded '+packed.name+' yourself and paste the text with it.':'Share and copy are both blocked here. Send the downloaded '+packed.name+' yourself'+(packed.password?', with the password: '+packed.password:'')+'.';
+  setStatus(ok?'Share did not work here. Text copied, attach the downloaded file and paste it.':'Share and copy are blocked here. Send the downloaded file yourself.',!ok);
 };
 
 $('pack').onclick=async()=>{

@@ -76,7 +76,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}foote
 <button class="pack" id="pack" type="button" disabled>Pack file</button>
 <div class="bar" id="bar" role="progressbar" aria-label="Packing progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fill"></i></div>
 <div class="status" id="status" role="status" aria-live="polite"></div>
-<div class="result" id="result"><strong id="resultTitle">Packed page is ready</strong><div class="actions"><button id="again" type="button">Download again</button><button id="copyPwAfter" type="button" hidden>Copy password</button></div></div>
+<div class="result" id="result"><strong id="resultTitle">Packed page is ready</strong><div class="actions"><button id="again" type="button">Download again</button><button id="share" type="button" hidden>Share</button><button id="copyPwAfter" type="button" hidden>Copy password</button></div></div>
 </section>
 <p class="note">Packed pages are about one third larger than the original file. Very large files can still be slow to open on a phone.</p>
 <footer>Developed by <a href="https://yallahhabibi.is-a.dev/" target="_blank" rel="noopener">Yallah Habibi</a></footer>
@@ -98,7 +98,7 @@ function pick(f){
   file=f||null;checksum='';
   $('pack').disabled=!file;
   $('fileBox').classList.toggle('show',!!file);
-  $('status').textContent='';$('status').className='status';packed=null;$('result').classList.remove('show');$('copyPwAfter').hidden=true;
+  $('status').textContent='';$('status').className='status';packed=null;$('result').classList.remove('show');$('copyPwAfter').hidden=true;$('share').hidden=true;
   if(!file){$('thumb').classList.remove('show');$('thumb').removeAttribute('src');$('outname').placeholder='Leave empty for the default name'}
   if(file){
     $('fname').textContent=file.name;
@@ -199,6 +199,29 @@ async function savePacked(){
 }
 $('again').onclick=async()=>{const r=await savePacked();$('status').className='status';$('status').textContent=r==='picker'?'Saved '+packed.name+'.':r==='cancelled'?'Save cancelled.':'Download started again. Check Downloads.'};
 
+function shareText(){
+  let t='Open '+packed.name+' in a browser to get the file.';
+  if(packed.password)t+='\nPassword: '+packed.password;
+  return t;
+}
+$('share').onclick=async()=>{
+  if(!packed)return;
+  const text=shareText();
+  const shareFile=new File([packed.html],packed.name,{type:'text/html'});
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[shareFile]})){
+    try{
+      await navigator.share({files:[shareFile],title:'File Packer',text});
+      $('status').className='status';$('status').textContent='Shared '+packed.name+'.';
+      return;
+    }catch(e){
+      if(e&&e.name==='AbortError'){$('status').className='status';$('status').textContent='Share cancelled.';return}
+    }
+  }
+  const ok=await copyText(text);
+  $('status').className='status'+(ok?'':' err');
+  $('status').textContent=ok?'This browser cannot share the file directly, so the file name'+(packed.password?' and password were':' was')+' copied. Attach the downloaded '+packed.name+' yourself and paste the text with it.':'Share and copy are both blocked here. Send the downloaded '+packed.name+' yourself'+(packed.password?', with the password: '+packed.password:'')+'.';
+};
+
 $('pack').onclick=async()=>{
   if(!file)return;
   $('pack').disabled=true;$('status').className='status';
@@ -218,7 +241,7 @@ $('pack').onclick=async()=>{
     let out=$('outname').value.trim().replace(/[\\/:*?"<>|\u0000-\u001f]/g,'-').replace(/^\.+|\.+$/g,'').trim();
     if(out&&!/\.html?$/i.test(out))out+='.html';
     if(out&&/\.htm$/i.test(out))out+='l';
-    packed={html,name:out||file.name+'.packed.html'};$('copyPwAfter').hidden=!password;
+    packed={html,name:out||file.name+'.packed.html',password};$('copyPwAfter').hidden=!password;$('share').hidden=false;
     $('result').classList.add('show');
     $('resultTitle').textContent='Packed page ready: '+packed.name+' ('+fmt(html.length)+')';
     const framed=window.self!==window.top;

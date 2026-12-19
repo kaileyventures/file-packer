@@ -28,7 +28,7 @@ button{font:inherit;cursor:pointer;user-select:none;-webkit-user-select:none;tou
 label{display:block;font-weight:650;margin:20px 0 7px}
 .hint{color:var(--muted);font-size:14px;margin-top:6px}
 input[type=password],input[type=text],textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}textarea{resize:vertical;min-height:64px}
-.pwrow{display:flex;gap:8px}.pwrow input{flex:1;min-width:0}.showpw{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:0 14px;font-weight:650;white-space:nowrap}.thumb{display:none;margin-top:12px;max-width:180px;max-height:180px;border-radius:10px;border:1px solid var(--line)}.thumb.show{display:block}.pack{width:100%;margin-top:20px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:15px;font-weight:750;font-size:17px}
+.pwrow{display:flex;gap:8px}.pwrow input{flex:1;min-width:0}.showpw,.copypw{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:0 14px;font-weight:650;white-space:nowrap}.copypw{display:flex;align-items:center;justify-content:center;padding:0 12px}.copypw svg{width:18px;height:18px;display:block}.copypw.done{color:var(--accent)}.thumb{display:none;margin-top:12px;max-width:180px;max-height:180px;border-radius:10px;border:1px solid var(--line)}.thumb.show{display:block}.pack{width:100%;margin-top:20px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:15px;font-weight:750;font-size:17px}
 .pack:disabled{opacity:.45;cursor:not-allowed}
 .bar{display:none;height:10px;background:var(--soft);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:18px}
 .bar.show{display:block}.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s}
@@ -61,7 +61,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}foote
 </div>
 
 <label for="password">Password <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
-<div class="pwrow"><input id="password" type="password" autocomplete="new-password" placeholder="Leave empty for no password"><button class="showpw" id="showPw" type="button" aria-label="Show password">Show</button></div>
+<div class="pwrow"><input id="password" type="password" autocomplete="new-password" placeholder="Leave empty for no password"><button class="showpw" id="showPw" type="button" aria-label="Show password">Show</button><button class="copypw" id="copyPw" type="button" aria-label="Copy password" title="Copy password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
 <div class="hint">With a password, the packed file is encrypted with AES-GCM. Whoever opens it must type the same password.</div>
 
 <label for="message">Message <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
@@ -75,7 +75,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}foote
 <button class="pack" id="pack" type="button" disabled>Pack file</button>
 <div class="bar" id="bar" role="progressbar" aria-label="Packing progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fill"></i></div>
 <div class="status" id="status" role="status" aria-live="polite"></div>
-<div class="result" id="result"><strong id="resultTitle">Packed page is ready</strong><div class="actions"><button id="again" type="button">Download again</button><button id="openPacked" type="button">Open packed page</button><button id="copyPacked" type="button">Copy packed HTML</button></div><div class="hint">If no file reached Downloads, use Open packed page and save that tab, or Copy and paste into a new .html file.</div></div>
+<div class="result" id="result"><strong id="resultTitle">Packed page is ready</strong><div class="actions"><button id="again" type="button">Download again</button><button id="openPacked" type="button">Open packed page</button><button id="copyPacked" type="button">Copy packed HTML</button><button id="copyPwAfter" type="button" hidden>Copy password</button></div><div class="hint">If no file reached Downloads, use Open packed page and save that tab, or Copy and paste into a new .html file.</div></div>
 </section>
 <p class="note">Packed pages are about one third larger than the original file. Very large files can still be slow to open on a phone.</p>
 <footer>Developed by <a href="https://yallahhabibi.is-a.dev/" target="_blank" rel="noopener">Yallah Habibi</a></footer>
@@ -97,7 +97,7 @@ function pick(f){
   file=f||null;checksum='';
   $('pack').disabled=!file;
   $('fileBox').classList.toggle('show',!!file);
-  $('status').textContent='';$('status').className='status';packed=null;$('result').classList.remove('show');
+  $('status').textContent='';$('status').className='status';packed=null;$('result').classList.remove('show');$('copyPwAfter').hidden=true;
   if(!file){$('thumb').classList.remove('show');$('thumb').removeAttribute('src');$('outname').placeholder='Leave empty for the default name'}
   if(file){
     $('fname').textContent=file.name;
@@ -113,6 +113,22 @@ function pick(f){
   }
 }
 $('showPw').onclick=()=>{const i=$('password');const show=i.type==='password';i.type=show?'text':'password';$('showPw').textContent=show?'Hide':'Show';$('showPw').setAttribute('aria-label',show?'Hide password':'Show password')};
+async function copyText(text){
+  try{await navigator.clipboard.writeText(text);return true}catch(e){}
+  try{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.focus();t.select();const ok=document.execCommand('copy');t.remove();return ok}catch(e){return false}
+}
+let copyTimer=null;
+async function copyPassword(btn){
+  const pw=$('password').value;
+  if(!pw){$('status').className='status err';$('status').textContent='No password to copy. Type one first.';return}
+  const ok=await copyText(pw);
+  if(btn.id==='copyPw'){btn.classList.toggle('done',ok);btn.title=ok?'Copied':'Copy failed';btn.setAttribute('aria-label',ok?'Password copied':'Copy password');clearTimeout(copyTimer);copyTimer=setTimeout(()=>{btn.classList.remove('done');btn.title='Copy password';btn.setAttribute('aria-label','Copy password')},1600)}
+  else{const old=btn.textContent;btn.textContent=ok?'Copied':'Copy failed';setTimeout(()=>btn.textContent=old,1600)}
+  $('status').className='status'+(ok?'':' err');
+  $('status').textContent=ok?'Password copied. Share it separately from the packed page.':'Copy was blocked here. Select the password and copy it manually.';
+}
+$('copyPw').onclick=()=>copyPassword($('copyPw'));
+$('copyPwAfter').onclick=()=>copyPassword($('copyPwAfter'));
 $('browse').onclick=e=>{e.stopPropagation();$('input').click()};
 $('drop').addEventListener('click',e=>{if(e.target.id!=='browse')$('input').click()});
 $('drop').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('input').click()}});
@@ -218,7 +234,7 @@ $('pack').onclick=async()=>{
     let out=$('outname').value.trim().replace(/[\\/:*?"<>|\u0000-\u001f]/g,'-').replace(/^\.+|\.+$/g,'').trim();
     if(out&&!/\.html?$/i.test(out))out+='.html';
     if(out&&/\.htm$/i.test(out))out+='l';
-    packed={html,name:out||file.name+'.packed.html'};
+    packed={html,name:out||file.name+'.packed.html'};$('copyPwAfter').hidden=!password;
     $('result').classList.add('show');
     $('resultTitle').textContent='Packed page ready: '+packed.name+' ('+fmt(html.length)+')';
     const framed=window.self!==window.top;

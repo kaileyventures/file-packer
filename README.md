@@ -83,3 +83,5 @@ There is no backend to send anything to. No uploads, no accounts, no cookies, no
 ## License
 
 MIT. See [LICENSE](LICENSE). Use it, change it, ship it.
+
+Developed by [Yallah Habibi](https://yallahhabibi.is-a.dev/)
